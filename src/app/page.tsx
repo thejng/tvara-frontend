@@ -20,7 +20,7 @@ export default function Home() {
   const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
-    // Initialize immediately on client to avoid SSR/client mismatch
+    // Initialize on the client to prevent SSR/client mismatch
     setCurrentTime(new Date());
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(timer);
